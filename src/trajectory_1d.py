@@ -20,4 +20,6 @@ isp = float(input("Enter the ISP of engine: "))
 
 delta_v = del_v(mass_initial, mass_final, isp)
 
+print("Exhaust velocity of fuel:",isp * g0,"m/s")
+
 print("The ideal delta v of the rocket is:",delta_v,"m/s")
