@@ -1,4 +1,6 @@
 import math
+import matplotlib.pyplot as plt
+import numpy as np
 
 g0 = 9.80665 # Acceleration due to garvity at the surafce of the earth
 
@@ -24,3 +26,24 @@ delta_v = del_v(mass_initial, mass_final, isp)
 print("Exhaust velocity of fuel:",isp * g0,"m/s")
 
 print("The ideal delta v of the rocket is:",delta_v,"m/s")
+
+
+'''
+Plotting the mass ratio vs delta v
+'''
+
+
+massr_start = float(input("Enter the starting value of the mass ratio(mi/mf): "))
+massr_finish = float(input("Enter the ending value of mass ratio(mi/mf): "))
+
+mass_ratio_array = np.linspace(massr_start,massr_finish, 100)
+
+delta_v_array = isp*g0*np.log(mass_ratio_array)
+
+plt.plot(mass_ratio_array, delta_v_array)
+
+plt.title("Mass ratio(mi/mf) vs Delta v")
+plt.xlabel("Mass ratio(mi/mf)")
+plt.ylabel("Delta V")
+
+plt.show()
