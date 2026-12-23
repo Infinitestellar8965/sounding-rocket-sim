@@ -7,6 +7,7 @@ def del_v(mass_i, mass_f,Isp):
     mass_i = Initial velocity of the rocket
     mass_f = Final velocity of the rocket
     v_fuel = exit velocity of the fuel
+    Isp = Specific impulse of the engine
     '''
     if mass_f > mass_i:
         raise ValueError("The final mass should be less than the initial mass")
