@@ -1,0 +1,23 @@
+import math
+
+g0 = 9.80665 # Acceleration due to garvity at the surafce of the earth
+
+def del_v(mass_i, mass_f,Isp):
+    '''
+    mass_i = Initial velocity of the rocket
+    mass_f = Final velocity of the rocket
+    v_fuel = exit velocity of the fuel
+    '''
+    if mass_f > mass_i:
+        raise ValueError("The final mass should be less than the initial mass")
+    # by using ideal rocket equation
+    delta_v = (Isp*g0)*math.log(mass_i/mass_f)
+    return delta_v
+
+mass_initial = float(input("Enter the initial mass of the rocket: "))
+mass_final = float(input("Enter the final mass of the rocket: "))
+isp = float(input("Enter the ISP of engine: "))
+
+delta_v = del_v(mass_initial, mass_final, isp)
+
+print("The ideal delta v of the rocket is:",delta_v,"m/s")
